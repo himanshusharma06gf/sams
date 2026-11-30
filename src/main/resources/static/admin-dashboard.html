@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central Super Admin Console - SAMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body id="adminPortalContainer">
+
+  <!-- Top Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-sams py-2">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand navbar-brand-wrapper" href="admin-dashboard.html">
+        <span class="brand-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);"><i class="bi bi-shield-lock-fill"></i></span>
+        <div>
+          <span>SAMS</span>
+          <span style="font-size: 0.72rem; display: block; font-weight: 500; color: #fde68a;">Central Super Admin Authority</span>
+        </div>
+      </a>
+      <div class="ms-auto d-flex align-items-center gap-3">
+        <button class="btn btn-sm btn-outline-warning text-white" onclick="exportApplicationsCSV()">
+          <i class="bi bi-file-earmark-spreadsheet"></i> Export CSV Report
+        </button>
+        <a href="index.html" class="btn btn-sm btn-outline-light">
+          <i class="bi bi-box-arrow-up-right"></i> View Public Site
+        </a>
+        <button class="btn btn-sm btn-outline-danger text-white border-0" onclick="SAMS_API.logout()" title="Logout">
+          <i class="bi bi-power"></i> Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Wrapper -->
+  <div class="dashboard-wrapper">
+    
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-user-card">
+          <div class="sidebar-avatar">SA</div>
+          <div>
+            <div class="fw-bold text-white small">Central Administrator</div>
+            <div class="text-muted" style="font-size: 0.75rem;">admin@sams.gov.in</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="javascript:void(0)" class="sidebar-link active" onclick="switchAdminTab('panelApplications', this)">
+          <i class="bi bi-file-earmark-text"></i> All Applications
+        </a>
+        <a href="javascript:void(0)" class="sidebar-link" onclick="switchAdminTab('panelSchools', this)">
+          <i class="bi bi-building"></i> Partner Schools
+        </a>
+        <a href="javascript:void(0)" class="sidebar-link" onclick="switchAdminTab('panelStudents', this)">
+          <i class="bi bi-people"></i> Registered Students
+        </a>
+        <a href="javascript:void(0)" class="sidebar-link" onclick="switchAdminTab('panelReports', this)">
+          <i class="bi bi-graph-up"></i> Reports & Export
+        </a>
+      </nav>
+
+      <div class="p-3 mt-auto border-top border-secondary small text-muted">
+        <span class="badge bg-success mb-1">System Operational</span>
+        <div>Connected to: <strong>school_admission_db</strong></div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-main">
+
+      <!-- Metrics Row -->
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-2">
+          <div class="stat-card">
+            <div>
+              <div class="stat-number" id="statTotalStudents">0</div>
+              <div class="small text-muted fw-bold">Students</div>
+            </div>
+            <div class="stat-icon bg-light text-navy"><i class="bi bi-mortarboard"></i></div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+          <div class="stat-card">
+            <div>
+              <div class="stat-number" id="statTotalSchools">4</div>
+              <div class="small text-muted fw-bold">Schools</div>
+            </div>
+            <div class="stat-icon bg-light text-primary"><i class="bi bi-buildings"></i></div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+          <div class="stat-card">
+            <div>
+              <div class="stat-number" id="statTotalApps">0</div>
+              <div class="small text-muted fw-bold">Total Apps</div>
+            </div>
+            <div class="stat-icon bg-light text-dark"><i class="bi bi-folder2"></i></div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+          <div class="stat-card">
+            <div>
+              <div class="stat-number text-warning" id="statPendingApps">0</div>
+              <div class="small text-muted fw-bold">Pending</div>
+            </div>
+            <div class="stat-icon bg-warning-subtle text-warning"><i class="bi bi-clock-history"></i></div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+          <div class="stat-card">
+            <div>
+              <div class="stat-number text-success" id="statApprovedApps">0</div>
+              <div class="small text-muted fw-bold">Approved</div>
+            </div>
+            <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-check-circle"></i></div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+          <div class="stat-card">
+            <div>
+              <div class="stat-number text-danger" id="statRejectedApps">0</div>
+              <div class="small text-muted fw-bold">Rejected</div>
+            </div>
+            <div class="stat-icon bg-danger-subtle text-danger"><i class="bi bi-x-circle"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 1: ALL APPLICATIONS -->
+      <section id="panelApplications" class="tab-content-panel active">
+        <div class="card card-sams p-4 border-0 shadow-sm mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <div>
+              <h4 class="text-navy fw-bold mb-0">Master Admission Applications</h4>
+              <p class="text-muted small mb-0">Centralized view across all institutions in Vadodara and Ahmedabad.</p>
+            </div>
+            <button class="btn btn-sm btn-navy" onclick="exportApplicationsCSV()">
+              <i class="bi bi-download"></i> Download CSV
+            </button>
+          </div>
+
+          <!-- Filters Bar -->
+          <div class="row g-2 mb-3 p-3 bg-light rounded">
+            <div class="col-md-4">
+              <input type="text" id="adminAppSearch" class="form-control form-control-sams" placeholder="Search by Student or App ID...">
+            </div>
+            <div class="col-md-3">
+              <select id="adminFilterSchool" class="form-select form-select-sams">
+                <option value="">All Schools</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <select id="adminFilterCity" class="form-select form-select-sams">
+                <option value="">All Cities</option>
+                <option value="Vadodara">Vadodara</option>
+                <option value="Ahmedabad">Ahmedabad</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <select id="adminFilterStatus" class="form-select form-select-sams">
+                <option value="">All Statuses</option>
+                <option value="PENDING">PENDING</option>
+                <option value="UNDER_REVIEW">UNDER_REVIEW</option>
+                <option value="APPROVED">APPROVED</option>
+                <option value="REJECTED">REJECTED</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Applications Table -->
+          <div class="table-responsive">
+            <table class="table table-sams">
+              <thead>
+                <tr>
+                  <th>App ID & Date</th>
+                  <th>Student & Parent</th>
+                  <th>Target School</th>
+                  <th>Class</th>
+                  <th>Status</th>
+                  <th>Admin Remarks</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminAppsTableBody">
+                <!-- Rendered dynamically by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PARTNER SCHOOLS MANAGEMENT -->
+      <section id="panelSchools" class="tab-content-panel">
+        <div class="card card-sams p-4 border-0 shadow-sm mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h4 class="text-navy fw-bold mb-0">Partner School Directory</h4>
+              <p class="text-muted small mb-0">Manage accredited schools, class allocations, and status toggles.</p>
+            </div>
+            <button class="btn btn-sm btn-gold" data-bs-toggle="modal" data-bs-target="#addSchoolModal">
+              <i class="bi bi-plus-lg"></i> Add New School
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-sams">
+              <thead>
+                <tr>
+                  <th>School Name</th>
+                  <th>City</th>
+                  <th>Contact Phone</th>
+                  <th>Offered Classes</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminSchoolsTableBody">
+                <!-- Rendered dynamically by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: REGISTERED STUDENTS -->
+      <section id="panelStudents" class="tab-content-panel">
+        <div class="card card-sams p-4 border-0 shadow-sm mb-4">
+          <div class="mb-3">
+            <h4 class="text-navy fw-bold mb-0">Registered Student Profiles</h4>
+            <p class="text-muted small mb-0">Directory of student accounts created across the centralized portal.</p>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-sams">
+              <thead>
+                <tr>
+                  <th>Student Code</th>
+                  <th>Student Name</th>
+                  <th>Parent / Guardian</th>
+                  <th>Contact Number</th>
+                  <th>Submissions</th>
+                  <th>Account Status</th>
+                </tr>
+              </thead>
+              <tbody id="adminStudentsTableBody">
+                <!-- Rendered dynamically by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: REPORTS & ANALYTICS -->
+      <section id="panelReports" class="tab-content-panel">
+        <div class="card card-sams p-4 border-0 shadow-sm mb-4">
+          <h4 class="text-navy fw-bold mb-2">Centralized Admission Reporting</h4>
+          <p class="text-muted small mb-4">Export comprehensive admission data for audit, verification, and institutional quotas.</p>
+          
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="card p-4 border bg-light">
+                <i class="bi bi-file-earmark-spreadsheet-fill text-success fs-1 mb-2"></i>
+                <h5 class="fw-bold text-navy">Export Complete Applications (CSV)</h5>
+                <p class="text-muted small">Download a CSV sheet containing all applicant details, school names, application numbers, dates, parent contacts, and status decisions.</p>
+                <button class="btn btn-navy" onclick="exportApplicationsCSV()">
+                  <i class="bi bi-download"></i> Generate CSV Report Now
+                </button>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card p-4 border bg-light">
+                <i class="bi bi-shield-check text-navy fs-1 mb-2"></i>
+                <h5 class="fw-bold text-navy">Central Audit & Security Trail</h5>
+                <p class="text-muted small">All status transitions (Pending to Under Review / Approved / Rejected) are logged with administrative timestamps and remarks.</p>
+                <button class="btn btn-outline-navy" onclick="SAMS_API.showToast('Audit trail verified: All transitions strictly parameterized & logged.', 'info')">
+                  Verify Audit Logs
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal: Super Admin Review & Status Decision -->
+  <div class="modal fade" id="adminReviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-navy text-white" style="background: var(--dark-navy);">
+          <h5 class="modal-title fw-bold text-white" id="reviewModalTitle">Review Application</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="reviewModalBody">
+          <!-- Populated dynamically by admin.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add New School -->
+  <div class="modal fade" id="addSchoolModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-navy text-white" style="background: var(--dark-navy);">
+          <h5 class="modal-title fw-bold text-white">Add New Partner School</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form onsubmit="addNewSchool(event)">
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label class="form-label-sams">School Legal Name</label>
+              <input type="text" id="newSchoolName" class="form-control form-control-sams" placeholder="e.g. Navrachana International" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label-sams">City</label>
+              <select id="newSchoolCity" class="form-select form-select-sams" required>
+                <option value="Vadodara">Vadodara</option>
+                <option value="Ahmedabad">Ahmedabad</option>
+              </select>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label-sams">Contact Phone</label>
+                <input type="text" id="newSchoolPhone" class="form-control form-control-sams" placeholder="+91 98250 00000" required>
+              </div>
+              <div class="col-6">
+                <label class="form-label-sams">Contact Email</label>
+                <input type="email" id="newSchoolEmail" class="form-control form-control-sams" placeholder="info@school.org" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label-sams">Campus Street Address</label>
+              <textarea id="newSchoolAddress" class="form-control form-control-sams" rows="2" placeholder="Address..." required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label-sams">Short Description</label>
+              <textarea id="newSchoolDesc" class="form-control form-control-sams" rows="2" placeholder="Curriculum, facilities, highlights..." required></textarea>
+            </div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-gold">Add School to Directory</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAMS - Centralized Multi-School Admission Management System</title>
+  <!-- Google Fonts & Bootstrap 5 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-sams">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-wrapper" href="index.html">
+        <span class="brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+        <div>
+          <span>SAMS</span>
+          <span style="font-size: 0.72rem; display: block; font-weight: 500; color: #cbd5e1; letter-spacing: 0;">Multi-School Admission Portal</span>
+        </div>
+      </a>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSamsContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSamsContent">
+        <ul class="navbar-nav ms-auto align-items-center gap-2">
+          <li class="nav-item">
+            <a class="nav-link nav-link-sams active" href="index.html">Explore Schools</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-sams" href="apply.html">Apply Online</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-sams" href="student-dashboard.html">My Applications</a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-outline-light btn-sm px-3" href="login.html">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-gold btn-sm px-3" href="register.html">Register</a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-sm btn-outline-warning text-white" href="admin-dashboard.html" title="Super Admin Portal">
+              <i class="bi bi-shield-lock"></i> Super Admin
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="hero-badge">
+            <i class="bi bi-patch-check-fill"></i> Centralized Admission Platform 2026-2027
+          </span>
+          <h1 class="hero-title">
+            One Single Application.<br>
+            <span style="color: var(--gold-accent);">Multiple Premier Schools.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Say goodbye to filling repetitive admission forms. Enter student details once, select top accredited schools in Vadodara and Ahmedabad, and track your application statuses in real-time.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="#schoolsDirectorySection" class="btn btn-navy btn-lg">
+              <i class="bi bi-compass"></i> Explore Partner Schools
+            </a>
+            <a href="apply.html" class="btn btn-gold btn-lg">
+              <i class="bi bi-pencil-square"></i> Start Common Application
+            </a>
+          </div>
+          <div class="d-flex gap-4 mt-4 pt-3 border-top">
+            <div>
+              <h5 class="fw-bold mb-0 text-navy">100% Online</h5>
+              <small class="text-muted">Paperless Admissions</small>
+            </div>
+            <div>
+              <h5 class="fw-bold mb-0 text-navy">Unique App IDs</h5>
+              <small class="text-muted">Individual Tracking</small>
+            </div>
+            <div>
+              <h5 class="fw-bold mb-0 text-navy">Super Admin</h5>
+              <small class="text-muted">Centralized Verification</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center">
+          <div class="card p-3 shadow-lg border-0 bg-white" style="border-radius: var(--radius-lg); transform: rotate(1deg);">
+            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=700&q=80" alt="Students in Classroom" class="img-fluid rounded" style="max-height: 320px; object-fit: cover;">
+            <div class="p-3 text-start">
+              <span class="badge bg-success mb-1">Admissions Open</span>
+              <h6 class="fw-bold mb-0 text-navy">CBSE, ICSE & International Curriculums</h6>
+              <small class="text-muted">Schools in Vadodara & Ahmedabad currently accepting applications</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- School Directory & Filters Section -->
+  <section id="schoolsDirectorySection" class="py-5">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+        <div>
+          <span class="text-gold fw-bold text-uppercase small letter-spacing-1">Partner Institutions</span>
+          <h2 class="text-navy fw-bold mb-0">Browse Partner Schools (<span id="totalSchoolsCount">4</span>)</h2>
+          <p class="text-muted mb-0 small">Select schools to add them to your multi-application cart or apply directly.</p>
+        </div>
+        <button class="btn btn-sm btn-outline-secondary" onclick="resetDirectoryFilters()">
+          <i class="bi bi-arrow-counterclockwise"></i> Reset Filters
+        </button>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="card p-3 mb-4 shadow-sm border-0" style="background-color: #ffffff; border-radius: var(--radius-md);">
+        <div class="row g-3">
+          <div class="col-md-5">
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
+              <input type="text" id="searchSchools" class="form-control form-control-sams border-start-0" placeholder="Search by school name, city, or keyword...">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <select id="filterCity" class="form-select form-select-sams">
+              <option value="">All Cities (Gujarat)</option>
+              <option value="Vadodara">Vadodara</option>
+              <option value="Ahmedabad">Ahmedabad</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <select id="filterClass" class="form-select form-select-sams">
+              <option value="">All Available Classes</option>
+              <option value="Nursery">Nursery / KG</option>
+              <option value="Class 1 to 5">Primary (Class 1 to 5)</option>
+              <option value="Class 6 to 10">Middle & High School (Class 6 to 10)</option>
+              <option value="Class 11-12">Higher Secondary (Class 11 & 12)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- School Cards Grid -->
+      <div id="schoolGrid" class="row">
+        <!-- Rendered dynamically by directory.js -->
+      </div>
+
+      <!-- No Schools Found State -->
+      <div id="noSchoolsFound" class="text-center py-5" style="display: none;">
+        <i class="bi bi-building-exclamation text-muted" style="font-size: 3.5rem;"></i>
+        <h4 class="mt-3 text-navy">No schools match your search</h4>
+        <p class="text-muted">Try clearing your filters or searching for "Vadodara" or "Ahmedabad".</p>
+        <button class="btn btn-navy" onclick="resetDirectoryFilters()">Clear Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multi-School Floating Cart Drawer -->
+  <div id="cartFloatingBar" class="cart-floating-bar">
+    <div>
+      <span class="badge bg-warning text-dark me-2" id="selectedSchoolsCount" style="font-size: 0.95rem; font-weight: 800;">0</span>
+      <span class="fw-bold">School(s) Selected for Application</span>
+    </div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-sm btn-outline-light" onclick="SAMS_API.clearSelectedSchools()">Clear</button>
+      <a href="apply.html" class="btn btn-sm btn-gold">
+        Proceed to Apply <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- School Details Modal -->
+  <div class="modal fade" id="schoolDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-navy text-white" style="background: var(--dark-navy);">
+          <h5 class="modal-title fw-bold text-white" id="schoolModalTitle">School Details</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="schoolModalBody">
+          <!-- Dynamic Content -->
+        </div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <a href="apply.html" class="btn btn-gold">Apply to this School</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer-sams">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-2 text-white fw-bold fs-5">
+            <span class="brand-icon" style="width: 32px; height: 32px; font-size: 1rem;"><i class="bi bi-mortarboard-fill"></i></span>
+            Multi-School Admission Management System
+          </div>
+          <p class="small text-muted mb-0">
+            A state-of-the-art centralized portal connecting students and parents with top recognized educational institutions in Gujarat. Built with Spring Boot, Spring Security, MySQL, and modern Vanilla JS.
+          </p>
+        </div>
+        <div class="col-lg-3 col-6">
+          <h6 class="text-white fw-bold mb-3">Quick Links</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="index.html">School Directory</a></li>
+            <li><a href="apply.html">Multi-Step Admission Form</a></li>
+            <li><a href="student-dashboard.html">Student Dashboard</a></li>
+            <li><a href="admin-dashboard.html">Super Admin Console</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-6">
+          <h6 class="text-white fw-bold mb-3">Sample Partner Schools</h6>
+          <ul class="list-unstyled small text-muted d-flex flex-column gap-1">
+            <li>Bright Future Academy, Vadodara</li>
+            <li>Green Valley School, Vadodara</li>
+            <li>Oxford Public School, Ahmedabad</li>
+            <li>Sunrise International School, Ahmedabad</li>
+          </ul>
+        </div>
+      </div>
+      <div class="text-center pt-3 border-top border-secondary small text-muted">
+        &copy; 2026 Multi-School Admission Management System (SAMS). All Rights Reserved. Resume-Level Portfolio Project.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/directory.js"></script>
+</body>
+</html>

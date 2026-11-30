@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Official Admission Acknowledgement Receipt - SAMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light py-4">
+
+  <!-- Action Bar (Hidden on print) -->
+  <div class="container mb-4 no-print">
+    <div class="d-flex justify-content-between align-items-center">
+      <a href="student-dashboard.html" class="btn btn-outline-navy">
+        <i class="bi bi-arrow-left"></i> Back to Dashboard
+      </a>
+      <div class="d-flex gap-2">
+        <button class="btn btn-navy" onclick="window.print()">
+          <i class="bi bi-printer"></i> Print / Save as PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Receipt Sheet -->
+  <div class="container">
+    <div class="admission-receipt-sheet" id="receiptSheet">
+      
+      <!-- Receipt Stamp -->
+      <div class="receipt-stamp">
+        ✓ Officially Verified
+      </div>
+
+      <!-- Header -->
+      <div class="text-center border-bottom pb-4 mb-4">
+        <div class="d-flex align-items-center justify-content-center gap-2 mb-1">
+          <span class="brand-icon" style="width: 38px; height: 38px;"><i class="bi bi-mortarboard-fill"></i></span>
+          <h3 class="fw-bold text-navy mb-0">Multi-School Admission Management System</h3>
+        </div>
+        <div class="small text-muted">Centralized Online Admission Authority • State of Gujarat</div>
+        <div class="badge bg-primary mt-2">Official Admission Acknowledgement Slip (2026-2027)</div>
+      </div>
+
+      <!-- Application Key Details -->
+      <div class="row g-3 p-3 bg-light rounded mb-4">
+        <div class="col-sm-6">
+          <small class="text-muted d-block">Application Tracking Number</small>
+          <h4 class="fw-bold text-navy mb-0" id="receiptAppNo">APP-2026-BRIGHT-00101</h4>
+        </div>
+        <div class="col-sm-3">
+          <small class="text-muted d-block">Submission Date</small>
+          <strong id="receiptDate">20-Nov-2026</strong>
+        </div>
+        <div class="col-sm-3">
+          <small class="text-muted d-block">Admission Status</small>
+          <span class="badge-status badge-approved" id="receiptStatus">✓ Approved</span>
+        </div>
+      </div>
+
+      <!-- Institution & Class Applied -->
+      <div class="card p-3 border mb-4">
+        <h6 class="text-navy fw-bold border-bottom pb-2">Target Institution</h6>
+        <div class="row g-2">
+          <div class="col-sm-6">
+            <small class="text-muted d-block">School Name</small>
+            <strong class="fs-5 text-navy" id="receiptSchool">Bright Future Academy</strong>
+            <div class="small text-muted" id="receiptCity">📍 Vasna-Bhayli Road, Vadodara, Gujarat</div>
+          </div>
+          <div class="col-sm-6">
+            <small class="text-muted d-block">Target Grade / Class</small>
+            <span class="badge bg-dark fs-6" id="receiptClass">Class 6 to 10</span>
+            <div class="small text-muted mt-1">Session: <strong>2026-2027</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student & Guardian Particulars -->
+      <div class="row g-4 mb-4">
+        <div class="col-sm-6">
+          <div class="p-3 border rounded h-100">
+            <h6 class="text-navy fw-bold border-bottom pb-2">Student Particulars</h6>
+            <div class="mb-1"><small class="text-muted">Full Name:</small> <strong id="receiptStudentName">Aarav Patel</strong></div>
+            <div class="mb-1"><small class="text-muted">DOB & Gender:</small> 15-Aug-2012 (Male)</div>
+            <div class="mb-1"><small class="text-muted">Address:</small> 14, Shivalik Residency, Vadodara</div>
+            <div class="mb-1"><small class="text-muted">Previous School:</small> St. Kabir Model School (91.5%)</div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="p-3 border rounded h-100">
+            <h6 class="text-navy fw-bold border-bottom pb-2">Parent / Guardian Details</h6>
+            <div class="mb-1"><small class="text-muted">Father's Name:</small> Rajesh Patel</div>
+            <div class="mb-1"><small class="text-muted">Mother's Name:</small> Neeta Patel</div>
+            <div class="mb-1"><small class="text-muted">Primary Phone:</small> +91 98251 23456</div>
+            <div class="mb-1"><small class="text-muted">Email:</small> parent@example.com</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Remarks & Signature -->
+      <div class="p-3 rounded mb-4" style="background-color: var(--subtle-blue); border-left: 4px solid var(--accent-navy);">
+        <small class="fw-bold text-navy d-block">Central Administration Remark:</small>
+        <div class="small text-secondary" id="receiptRemarks">
+          "Academic records verified. Seat allotted under Science Section B. Welcome kit dispatched."
+        </div>
+      </div>
+
+      <!-- Verification Footer & Barcode Mock -->
+      <div class="d-flex justify-content-between align-items-end pt-4 border-top mt-4">
+        <div>
+          <div class="font-monospace fw-bold" style="letter-spacing: 3px;">|||| | |||||| || |||||| | ||||</div>
+          <small class="text-muted" style="font-size: 0.72rem;">Digital Cryptographic Verification Hash: 8b1f-3a26-9e0b-d977</small>
+        </div>
+        <div class="text-end">
+          <div style="height: 40px; border-bottom: 1px dashed #64748b; width: 180px; margin-bottom: 4px;"></div>
+          <small class="text-muted fw-bold d-block">Authorized Signatory</small>
+          <small class="text-muted" style="font-size: 0.7rem;">Central Super Admin Directorate</small>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    // Automatically populate receipt from URL params or latest application
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const appNo = urlParams.get('appNo') || 'APP-2026-BRIGHT-00101';
+      const apps = SAMS_API.getApplications();
+      const app = apps.find(a => a.applicationNo === appNo) || apps[0];
+
+      if (app) {
+        document.getElementById('receiptAppNo').textContent = app.applicationNo;
+        document.getElementById('receiptDate').textContent = new Date(app.submittedAt).toLocaleDateString();
+        document.getElementById('receiptSchool').textContent = app.schoolName;
+        document.getElementById('receiptCity').textContent = `📍 ${app.schoolCity}, Gujarat`;
+        document.getElementById('receiptClass').textContent = app.classApplyingFor;
+        document.getElementById('receiptStudentName').textContent = app.studentName;
+        document.getElementById('receiptRemarks').textContent = app.adminRemarks || 'Application processed and verified.';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Admission Application - SAMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .wizard-step { display: none; }
+    .wizard-step.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-sams">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-wrapper" href="index.html">
+        <span class="brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+        <div>
+          <span>SAMS</span>
+          <span style="font-size: 0.72rem; display: block; font-weight: 500; color: #cbd5e1;">Common Admission Form</span>
+        </div>
+      </a>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <button type="button" class="btn btn-sm btn-outline-warning text-white" onclick="fillSampleStudentData()">
+          <i class="bi bi-magic"></i> Auto-fill Sample Student
+        </button>
+        <a href="student-dashboard.html" class="btn btn-sm btn-outline-light">
+          <i class="bi bi-grid-fill"></i> My Dashboard
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="bg-white border-bottom py-4 mb-4">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <span class="badge bg-light text-primary border mb-1">Academic Cycle 2026-2027</span>
+          <h2 class="text-navy fw-bold mb-0">Multi-School Common Admission Form</h2>
+          <small class="text-muted">Fill student details once; apply to multiple selected schools with individual tracking numbers.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wizard Container -->
+  <div class="container mb-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+
+        <!-- Stepper Indicator -->
+        <div class="stepper-wrapper mb-4">
+          <div class="stepper-item active" id="stepper-1">
+            <div class="stepper-circle">1</div>
+            <div class="stepper-label">Student Details</div>
+          </div>
+          <div class="stepper-item" id="stepper-2">
+            <div class="stepper-circle">2</div>
+            <div class="stepper-label">Parent / Guardian</div>
+          </div>
+          <div class="stepper-item" id="stepper-3">
+            <div class="stepper-circle">3</div>
+            <div class="stepper-label">Academic Profile</div>
+          </div>
+          <div class="stepper-item" id="stepper-4">
+            <div class="stepper-circle">4</div>
+            <div class="stepper-label">Target Schools</div>
+          </div>
+          <div class="stepper-item" id="stepper-5">
+            <div class="stepper-circle">5</div>
+            <div class="stepper-label">Upload Documents</div>
+          </div>
+          <div class="stepper-item" id="stepper-6">
+            <div class="stepper-circle">6</div>
+            <div class="stepper-label">Review & Submit</div>
+          </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="card card-sams p-4 p-md-5 border-0 shadow-sm">
+          <form id="admissionForm">
+
+            <!-- STEP 1: Student Information -->
+            <div class="wizard-step active" id="step-1">
+              <div class="border-bottom pb-3 mb-4">
+                <h4 class="text-navy fw-bold mb-1">Step 1: Student Personal Details</h4>
+                <p class="text-muted small mb-0">Enter the student's legal name and residential contact address.</p>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="studentName" class="form-label-sams">Student Full Name <span class="text-danger">*</span></label>
+                  <input type="text" id="studentName" class="form-control form-control-sams" placeholder="e.g. Aarav Rajesh Patel" required>
+                </div>
+                <div class="col-md-3">
+                  <label for="dob" class="form-label-sams">Date of Birth <span class="text-danger">*</span></label>
+                  <input type="date" id="dob" class="form-control form-control-sams" required>
+                </div>
+                <div class="col-md-3">
+                  <label for="gender" class="form-label-sams">Gender <span class="text-danger">*</span></label>
+                  <select id="gender" class="form-select form-select-sams" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="address" class="form-label-sams">Residential Street Address <span class="text-danger">*</span></label>
+                <textarea id="address" class="form-control form-control-sams" rows="2" placeholder="House/Flat No., Society/Apartment, Landmark..." required></textarea>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label for="city" class="form-label-sams">City <span class="text-danger">*</span></label>
+                  <input type="text" id="city" class="form-control form-control-sams" placeholder="e.g. Vadodara" required>
+                </div>
+                <div class="col-md-4">
+                  <label for="state" class="form-label-sams">State <span class="text-danger">*</span></label>
+                  <input type="text" id="state" class="form-control form-control-sams" value="Gujarat" required>
+                </div>
+                <div class="col-md-4">
+                  <label for="pincode" class="form-label-sams">PIN Code <span class="text-danger">*</span></label>
+                  <input type="text" id="pincode" class="form-control form-control-sams" placeholder="e.g. 390007" pattern="[0-9]{6}" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: Parent / Guardian Details -->
+            <div class="wizard-step" id="step-2">
+              <div class="border-bottom pb-3 mb-4">
+                <h4 class="text-navy fw-bold mb-1">Step 2: Parent & Guardian Details</h4>
+                <p class="text-muted small mb-0">Provide primary contact information for admission correspondence.</p>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="fatherName" class="form-label-sams">Father's Full Name <span class="text-danger">*</span></label>
+                  <input type="text" id="fatherName" class="form-control form-control-sams" placeholder="e.g. Rajesh Patel" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="fatherOccupation" class="form-label-sams">Father's Occupation</label>
+                  <input type="text" id="fatherOccupation" class="form-control form-control-sams" placeholder="e.g. Business Executive / Engineer">
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="motherName" class="form-label-sams">Mother's Full Name <span class="text-danger">*</span></label>
+                  <input type="text" id="motherName" class="form-control form-control-sams" placeholder="e.g. Neeta Patel" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="motherOccupation" class="form-label-sams">Mother's Occupation</label>
+                  <input type="text" id="motherOccupation" class="form-control form-control-sams" placeholder="e.g. Teacher / Homemaker">
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="guardianName" class="form-label-sams">Legal Guardian (If other than parents)</label>
+                  <input type="text" id="guardianName" class="form-control form-control-sams" placeholder="Guardian name (Optional)">
+                </div>
+                <div class="col-md-6">
+                  <label for="parentPhone" class="form-label-sams">Primary Contact Number <span class="text-danger">*</span></label>
+                  <input type="tel" id="parentPhone" class="form-control form-control-sams" placeholder="+91 98250 12345" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="parentEmail" class="form-label-sams">Parent Email for Official Communications <span class="text-danger">*</span></label>
+                <input type="email" id="parentEmail" class="form-control form-control-sams" placeholder="parent.email@example.com" required>
+              </div>
+            </div>
+
+            <!-- STEP 3: Academic Information -->
+            <div class="wizard-step" id="step-3">
+              <div class="border-bottom pb-3 mb-4">
+                <h4 class="text-navy fw-bold mb-1">Step 3: Academic Background</h4>
+                <p class="text-muted small mb-0">Prior schooling history and the target grade/class being applied for.</p>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="prevSchool" class="form-label-sams">Previous School Attended</label>
+                  <input type="text" id="prevSchool" class="form-control form-control-sams" placeholder="e.g. St. Xavier's High School">
+                </div>
+                <div class="col-md-3">
+                  <label for="prevClass" class="form-label-sams">Last Class Completed</label>
+                  <input type="text" id="prevClass" class="form-control form-control-sams" placeholder="e.g. Class 5">
+                </div>
+                <div class="col-md-3">
+                  <label for="prevPercentage" class="form-label-sams">Score / Percentage</label>
+                  <input type="text" id="prevPercentage" class="form-control form-control-sams" placeholder="e.g. 88.5% or Grade A">
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="classApplying" class="form-label-sams">Class Applying For <span class="text-danger">*</span></label>
+                  <select id="classApplying" class="form-select form-select-sams" required>
+                    <option value="">Select Target Class</option>
+                    <option value="Nursery">Nursery / Playgroup</option>
+                    <option value="Kindergarten">Kindergarten (KG / Prep)</option>
+                    <option value="Class 1 to 5">Primary (Class 1 to 5)</option>
+                    <option value="Class 6 to 10">Middle / Secondary (Class 6 to 10)</option>
+                    <option value="Class 11-12 (Science/Commerce)">Senior Secondary (Class 11-12)</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label-sams">Admission Academic Session</label>
+                  <input type="text" class="form-control form-control-sams bg-light" value="2026-2027" readonly>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: Target School Selection -->
+            <div class="wizard-step" id="step-4">
+              <div class="border-bottom pb-3 mb-4">
+                <h4 class="text-navy fw-bold mb-1">Step 4: Select Target Schools</h4>
+                <p class="text-muted small mb-0">Select one or more schools. Your single profile will generate distinct applications for each chosen school.</p>
+              </div>
+
+              <div id="schoolSelectionError" class="alert alert-danger" style="display: none;">
+                Please select at least one school before proceeding.
+              </div>
+
+              <div class="row" id="wizardSchoolCards">
+                <!-- Rendered dynamically by student.js -->
+              </div>
+            </div>
+
+            <!-- STEP 5: Document Uploads -->
+            <div class="wizard-step" id="step-5">
+              <div class="border-bottom pb-3 mb-4">
+                <h4 class="text-navy fw-bold mb-1">Step 5: Verification Documents</h4>
+                <p class="text-muted small mb-0">Upload digital copies of required certificates (PDF, JPG, PNG accepted, max 5MB each).</p>
+              </div>
+
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="card p-3 border border-2 border-dashed rounded text-center">
+                    <i class="bi bi-file-earmark-person fs-1 text-navy mb-2"></i>
+                    <h6 class="fw-bold mb-1">Birth Certificate <span class="text-danger">*</span></h6>
+                    <small class="text-muted d-block mb-3">Proof of student's date of birth</small>
+                    <input type="file" id="fileBirthCert" class="form-control form-control-sm" accept=".pdf,.jpg,.jpeg,.png">
+                    <div class="small text-success mt-2"><i class="bi bi-check-circle"></i> birth_certificate.pdf (Preloaded sample)</div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="card p-3 border border-2 border-dashed rounded text-center">
+                    <i class="bi bi-award fs-1 text-navy mb-2"></i>
+                    <h6 class="fw-bold mb-1">Previous Academic Records <span class="text-danger">*</span></h6>
+                    <small class="text-muted d-block mb-3">Last year marksheet / report card</small>
+                    <input type="file" id="fileMarksheet" class="form-control form-control-sm" accept=".pdf,.jpg,.jpeg,.png">
+                    <div class="small text-success mt-2"><i class="bi bi-check-circle"></i> academic_transcript.pdf (Preloaded sample)</div>
+                  </div>
+                </div>
+
+                <div class="col-md-12">
+                  <div class="card p-3 border border-2 border-dashed rounded text-center">
+                    <i class="bi bi-geo-alt fs-1 text-navy mb-2"></i>
+                    <h6 class="fw-bold mb-1">Residential Address Proof (Optional)</h6>
+                    <small class="text-muted d-block mb-3">Electricity bill, Aadhaar card, or rent agreement</small>
+                    <input type="file" id="fileAddressProof" class="form-control form-control-sm" accept=".pdf,.jpg,.jpeg,.png">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 6: Review & Final Submission -->
+            <div class="wizard-step" id="step-6">
+              <div class="border-bottom pb-3 mb-4">
+                <h4 class="text-navy fw-bold mb-1">Step 6: Review Application & Final Submission</h4>
+                <p class="text-muted small mb-0">Please verify all submitted details before creating your applications.</p>
+              </div>
+
+              <div id="reviewSummaryContent" class="mb-4">
+                <!-- Populated dynamically by student.js -->
+              </div>
+
+              <div class="p-3 bg-light rounded border mb-4">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="declarationCheck" checked required>
+                  <label class="form-check-label small text-muted" for="declarationCheck">
+                    I hereby declare that all particulars stated in this common application form are true, correct, and complete to the best of my knowledge. I understand that each target school will evaluate this submission independently under central administrative oversight.
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="d-flex justify-content-between align-items-center pt-4 border-top">
+              <button type="button" id="btnPrevStep" class="btn btn-outline-navy px-4" style="display: none;">
+                <i class="bi bi-arrow-left"></i> Previous Step
+              </button>
+              <div class="ms-auto d-flex gap-2">
+                <button type="button" id="btnNextStep" class="btn btn-navy px-4">
+                  Save & Next <i class="bi bi-arrow-right"></i>
+                </button>
+                <button type="button" id="btnSubmitApplication" class="btn btn-gold px-4 fw-bold" style="display: none;">
+                  <i class="bi bi-check2-circle"></i> Submit All Applications Now
+                </button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Multi-School Admission Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background: linear-gradient(135deg, #071426 0%, #0b1f3a 50%, #143a6b 100%); min-height: 100vh;">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark bg-transparent py-3">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-wrapper" href="index.html">
+        <span class="brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+        <span>SAMS Portal</span>
+      </a>
+      <a href="login.html" class="btn btn-sm btn-outline-light">
+        <i class="bi bi-box-arrow-in-right"></i> Already registered? Sign In
+      </a>
+    </div>
+  </nav>
+
+  <!-- Registration Card -->
+  <div class="container py-4 my-auto">
+    <div class="row justify-content-center">
+      <div class="col-md-9 col-lg-7">
+        <div class="card card-sams p-4 p-md-5 border-0 shadow-lg">
+          
+          <div class="text-center mb-4">
+            <span class="brand-icon mx-auto mb-2" style="width: 50px; height: 50px; font-size: 1.5rem;"><i class="bi bi-person-plus-fill"></i></span>
+            <h3 class="text-navy fw-bold mb-1">Create Student/Parent Account</h3>
+            <p class="text-muted small">One account to browse and submit applications across multiple schools</p>
+          </div>
+
+          <form id="registerForm" onsubmit="handleRegisterSubmit(event)">
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="regStudentName" class="form-label-sams">Student Full Name <span class="text-danger">*</span></label>
+                <input type="text" id="regStudentName" class="form-control form-control-sams" placeholder="e.g. Aarav Patel" required>
+              </div>
+              <div class="col-md-6">
+                <label for="regParentName" class="form-label-sams">Parent / Guardian Name <span class="text-danger">*</span></label>
+                <input type="text" id="regParentName" class="form-control form-control-sams" placeholder="e.g. Rajesh Patel" required>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="regEmail" class="form-label-sams">Email Address <span class="text-danger">*</span></label>
+                <input type="email" id="regEmail" class="form-control form-control-sams" placeholder="parent@example.com" required>
+              </div>
+              <div class="col-md-6">
+                <label for="regPhone" class="form-label-sams">Primary Contact Phone <span class="text-danger">*</span></label>
+                <input type="tel" id="regPhone" class="form-control form-control-sams" placeholder="+91 98250 12345" required>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label for="regPassword" class="form-label-sams">Password <span class="text-danger">*</span></label>
+                <input type="password" id="regPassword" class="form-control form-control-sams" placeholder="Minimum 8 characters" minlength="8" required>
+              </div>
+              <div class="col-md-6">
+                <label for="regConfirmPassword" class="form-label-sams">Confirm Password <span class="text-danger">*</span></label>
+                <input type="password" id="regConfirmPassword" class="form-control form-control-sams" placeholder="Re-enter password" minlength="8" required>
+              </div>
+            </div>
+
+            <div class="mb-4 form-check">
+              <input type="checkbox" class="form-check-input" id="termsCheck" required checked>
+              <label class="form-check-label small text-muted" for="termsCheck">
+                I agree to the <a href="#" class="text-navy fw-bold">Terms of Admission</a> and consent to centralized verification by partner schools.
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-navy w-100 py-2 fw-bold mb-3">
+              Complete Registration & Continue
+            </button>
+          </form>
+
+          <!-- Quick Fill Demo Data Button -->
+          <div class="text-center p-2 rounded bg-light border">
+            <button type="button" class="btn btn-sm btn-link text-decoration-none text-navy fw-bold" onclick="fillDemoRegistration()">
+              <i class="bi bi-magic"></i> Auto-fill Demo Registration Details
+            </button>
+          </div>
+
+          <div class="text-center small text-muted mt-3">
+            Already have an account? <a href="login.html" class="fw-bold text-navy">Sign In here</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    function fillDemoRegistration() {
+      document.getElementById('regStudentName').value = 'Rohan Shah';
+      document.getElementById('regParentName').value = 'Mahesh Shah';
+      document.getElementById('regEmail').value = 'rohan.shah@example.com';
+      document.getElementById('regPhone').value = '+91 98255 12345';
+      document.getElementById('regPassword').value = 'Password@123';
+      document.getElementById('regConfirmPassword').value = 'Password@123';
+      SAMS_API.showToast('Demo details auto-filled!', 'info');
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const pwd = document.getElementById('regPassword').value;
+      const confirmPwd = document.getElementById('regConfirmPassword').value;
+      if (pwd !== confirmPwd) {
+        SAMS_API.showToast('Passwords do not match!', 'error');
+        return;
+      }
+
+      const newUser = {
+        fullName: document.getElementById('regStudentName').value,
+        parentName: document.getElementById('regParentName').value,
+        email: document.getElementById('regEmail').value,
+        phone: document.getElementById('regPhone').value,
+        role: 'ROLE_STUDENT'
+      };
+
+      SAMS_API.setCurrentUser(newUser);
+      SAMS_API.showToast('Account created successfully! Redirecting to application form...', 'success');
+      setTimeout(() => {
+        window.location.href = 'apply.html';
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
